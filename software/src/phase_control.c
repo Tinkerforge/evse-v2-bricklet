@@ -130,7 +130,7 @@ void phase_control_tick_check_autoswitch(void) {
 			}
 		}
 	// If no car is connected and an auto-switch occurred, we go back to the original phase-state
-	} else if((iec61851.state == IEC61851_STATE_A) && (phase_control.current == 1) && (phase_control.requested == 1) && phase_control.autoswitch_done) {
+	} else if((iec61851.state == IEC61851_STATE_A) && (phase_control.phases_connected == 3) && (phase_control.current == 1) && (phase_control.requested == 1) && phase_control.autoswitch_done) {
 		phase_control.requested       = 3;
 		phase_control.current         = 3;
 		phase_control.autoswitch_time = 0;
