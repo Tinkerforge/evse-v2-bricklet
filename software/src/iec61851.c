@@ -167,8 +167,10 @@ void iec61851_set_state(IEC61851State state) {
 			// we have to handle the clear on disconnect slots
 			charging_slot_handle_disconnect();
 
-			// Start new dc fault test after each charging
-			dc_fault.calibration_start = true;
+			// Start new dc fault test after each charging.
+			// The test is delayed by 60s after the disconnect (see dc_fault_tick).
+			dc_fault.calibration_start           = true;
+			dc_fault.calibration_disconnect_time = system_timer_get_ms();
 
 			// In temporary mode we switch back to ISO 15118 protocol after EV has disconnected
 			if(iec61851.charging_protocol == EVSE_V2_CHARGING_PROTOCOL_IEC61851_TEMPORARY) {

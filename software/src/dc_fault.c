@@ -195,6 +195,12 @@ void dc_fault_tick(void) {
 		dc_fault.calibration_start = true;
 	}
 
+	// After an EV is disconnected we wait 60s before the dc fault test is started.
+	// If the test runs directly after the disconnect it can fail.
+	if((dc_fault.calibration_disconnect_time != 0) && system_timer_is_time_elapsed_ms(dc_fault.calibration_disconnect_time, 60*1000)) {
+		dc_fault.calibration_disconnect_time = 0;
+	}
+
 	if((dc_fault.state & 0b111) != DC_FAULT_NORMAL_CONDITION) {
 		// In case of any dc fault error we don't run the dc fault code anymore.
 		// We never want to accidentially reset back to normal condition
@@ -207,7 +213,7 @@ void dc_fault_tick(void) {
 		return;
 	}
 
-	if(dc_fault.calibration_start && (iec61851.state == IEC61851_STATE_A) && (adc_result.cp_pe_resistance > 0xFFFF) && XMC_GPIO_GetInput(EVSE_CONTACTOR_PIN)) {
+	if(dc_fault.calibration_start && (dc_fault.calibration_disconnect_time == 0) && (iec61851.state == IEC61851_STATE_A) && (adc_result.cp_pe_resistance > 0xFFFF) && XMC_GPIO_GetInput(EVSE_CONTACTOR_PIN)) {
 		dc_fault.calibration_running = true;
 		dc_fault.last_run_time       = system_timer_get_ms();
 		dc_fault_calibration_reset();

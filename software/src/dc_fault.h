@@ -55,6 +55,7 @@ typedef struct {
 	bool     calibration_running;
 	uint8_t  calibration_state;
 	uint32_t calibration_time;
+	uint32_t calibration_disconnect_time;
 	bool     calibration_check[3];
 } DCFault;
 
