@@ -258,6 +258,8 @@
 - Save lock bit for non-eichrecht iskra meter on startup (to remove "not set" from display)
 - Fix race condition between fast read and backlight configuration
 
-TBD: 2.2.27 (TBD)
+2026-12-10: 2.2.27 (TBD)
 - Only allow dc fault reset when no calibration running
 - Restart indicator LED animation if color changes for same indication
+- Don't undo phase auto switch if only one phase is connected
+- Set charge manager slot to 0A if it is not updated for 30s
