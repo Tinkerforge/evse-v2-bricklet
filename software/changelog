@@ -264,5 +264,5 @@
 - Don't undo phase auto switch if only one phase is connected
 - Set charge manager slot to 0A if it is not updated for 30s
 
-2026-12-10: 2.2.28 (TBD)
+2026-12-10: 2.2.28 (507f1b8c2)
 - Wait 60s after EV disconnect before DC fault test is started
