@@ -283,6 +283,14 @@ void iec61851_handle_time_in_b2(void) {
 	}
 }
 
+// If the load management charging slot is active and was not updated for 30s,
+// we assume that the load management is gone and set the slot to 0A.
+void iec61851_handle_load_management(void) {
+	if(charging_slot.active[CHARGING_SLOT_LOAD_MANAGEMENT] && system_timer_is_time_elapsed_ms(iec61851.load_management_last_update, 30*1000)) {
+		charging_slot.max_current[CHARGING_SLOT_LOAD_MANAGEMENT] = 0;
+	}
+}
+
 void iec61851_handle_ev_wakeup(uint32_t ma) {
 	// If we are in state b and we change from no PWM to PWM (0mA to >0mA)
 	// then we start the b1b2 transition timer.
@@ -583,6 +591,7 @@ void iec61851_tick(void) {
 		}
 	}
 
+	iec61851_handle_load_management();
 	iec61851_handle_time_in_b2();
 
 	switch(iec61851.state) {
@@ -599,6 +608,7 @@ void iec61851_init(void) {
 	iec61851.first_b1b2_transition = true;
 	iec61851.last_state_change = system_timer_get_ms();
 	iec61851.boot_time = system_timer_get_ms();
+	iec61851.load_management_last_update = system_timer_get_ms();
 	if(iec61851.boot_time == 0) {
 		iec61851.boot_time = 1;
 	}
