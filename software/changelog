@@ -266,3 +266,6 @@
 
 2026-12-10: 2.2.28 (507f1b8c2)
 - Wait 60s after EV disconnect before DC fault test is started
+
+TBD: 2.2.29 (TBD)
+- Fix contactor error code not being reported if contactor is active (through bricklib)
