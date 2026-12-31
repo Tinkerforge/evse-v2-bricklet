@@ -186,3 +186,23 @@ have CMake installed (http://www.cmake.org/cmake/resources/software.html).
 After that you can build the firmware by invoking make in software/.
 The firmware (.zbin) can then be found in software/build/ and uploaded
 with brickv (click button "Flashing" on start screen).
+
+Virtual EVSE
+------------
+
+software/emulator/ runs this firmware on simulated hardware with a simulated
+energy meter (Iskra WM3M4 or Eastron SDM630). It is used to test the
+firmware of the WARP2, WARP3 and WARP4 Chargers in esp-emulator
+(https://github.com/espressif/esp-emulator) without hardware.
+
+If clang and Rust with the wasm32-unknown-unknown target are installed, make
+also creates software/build/evse-v2-bricklet-firmware.wasm. To build only this
+file, use software/emulator/build.py.
+
+- c/hardware.c replaces the hardware access of the firmware. Add new hardware
+  access and new init and tick functions of main.c here.
+- The parts that are used by all Bricklets are in bricklib2/emulator/.
+- Add new source files to build.py.
+
+Copy the .wasm together with the .zbin to software/src/modules/evse_v2/ in
+esp32-firmware. The usage is described in software/test_runner/README.md there.

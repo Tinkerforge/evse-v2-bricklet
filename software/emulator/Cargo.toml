@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "evse_v2"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "../src/bricklib2/emulator/link_firmware.rs"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+virtual_bricklet = { path = "../src/bricklib2/emulator" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
